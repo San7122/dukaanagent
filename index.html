@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="dukaanagent-version" content="2026-12-27.3-full-i18n">
+<meta name="dukaanagent-version" content="2026-12-27.4-full-i18n-parser-fix">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DukaanAgent — WhatsApp agent for the world's smallest shops</title>
 <meta name="description" content="Voice note in. Ledger, stock alerts, approved reminders and closing report out. By Pasal Manager.">
@@ -259,7 +259,7 @@ en:{eyebrow:"Create AI Agents Championship · Societal category",
  ledger:"Credit ledger (udhaar)",stock:"Stock watch",stockSub:"Reorder flags appear before an item runs out, not after.",
  today:"Today at the shop",sales:"Sales recorded",collected:"Cash collected",outstanding:"Total outstanding",
  audit:"Audit log",auditSub:"Nothing leaves the shop without the owner's approval. Every action is recorded here.",
- footer:"DukaanAgent by Pasal Manager (pasalmanagers.com, live). Prototype for the Create AI Agents Championship, Dubai Chamber of Digital Economy. Free-tier demo — no paid APIs used. Version 2026-12-27.3 (full language translation).",
+ footer:"DukaanAgent by Pasal Manager (pasalmanagers.com, live). Prototype for the Create AI Agents Championship, Dubai Chamber of Digital Economy. Free-tier demo — no paid APIs used. Version 2026-12-27.4 (full language translation).",
  ledgerSub:c=>`Sample shop: ${c.shop}. Customers are reminded in their own language.`,
  greet:c=>`Hello ${c.owner}. I am DukaanAgent, for your shop in ${c.shop.split(", ").slice(-2).join(", ")}.\nSend a voice note or a photo of a bill, in your own language — I will handle the credit ledger, stock, bills and reminders.\nStart with the guided demo, or type: “Add ${c.creditAmt} credit for ${c.creditName}”`,
  placeholder:c=>`Try: Add ${c.creditAmt} credit for ${c.creditName}`,
@@ -301,7 +301,7 @@ hi:{eyebrow:"क्रिएट AI एजेंट्स चैंपियन�
  ledger:"उधार खाता",stock:"स्टॉक निगरानी",stockSub:"रिऑर्डर का संकेत सामान खत्म होने से पहले आता है, बाद में नहीं।",
  today:"आज दुकान पर",sales:"दर्ज बिक्री",collected:"नकद वसूली",outstanding:"कुल बकाया उधार",
  audit:"ऑडिट लॉग",auditSub:"मालिक की स्वीकृति के बिना दुकान से कुछ नहीं जाता। हर कार्रवाई यहाँ दर्ज होती है।",
- footer:"DukaanAgent, Pasal Manager द्वारा (pasalmanagers.com, लाइव)। क्रिएट AI एजेंट्स चैंपियनशिप, दुबई चैंबर ऑफ़ डिजिटल इकॉनमी के लिए प्रोटोटाइप। फ्री-टियर डेमो — कोई पेड API नहीं। संस्करण 2026-12-27.3 (पूर्ण भाषा अनुवाद)।",
+ footer:"DukaanAgent, Pasal Manager द्वारा (pasalmanagers.com, लाइव)। क्रिएट AI एजेंट्स चैंपियनशिप, दुबई चैंबर ऑफ़ डिजिटल इकॉनमी के लिए प्रोटोटाइप। फ्री-टियर डेमो — कोई पेड API नहीं। संस्करण 2026-12-27.4 (पूर्ण भाषा अनुवाद)।",
  ledgerSub:c=>`सैंपल दुकान: ${c.shop}। ग्राहकों को उनकी अपनी भाषा में रिमाइंडर जाता है।`,
  greet:c=>`नमस्ते ${c.owner} जी। मैं DukaanAgent हूँ, आपकी दुकान के लिए।\nवॉइस नोट या बिल की फोटो भेजिए, अपनी भाषा में — खाता, स्टॉक, बिल और रिमाइंडर मैं संभालूँगा।\nगाइडेड डेमो से शुरू कीजिए, या लिखिए: “${c.creditName} को ${c.creditAmt} का उधार लिख दो”`,
  placeholder:c=>`आजमाइए: ${c.creditName} को ${c.creditAmt} का उधार लिख दो`,
@@ -343,7 +343,7 @@ ne:{eyebrow:"क्रिएट AI एजेन्ट्स च्याम्�
  ledger:"उधारो खाता",stock:"स्टक निगरानी",stockSub:"रिअर्डरको संकेत सामान सकिनुअघि आउँछ, पछि होइन।",
  today:"आज पसलमा",sales:"दर्ता बिक्री",collected:"नगद असुली",outstanding:"कुल बाँकी उधारो",
  audit:"अडिट लग",auditSub:"मालिकको स्वीकृतिबिना पसलबाट केही जाँदैन। हरेक कार्य यहाँ दर्ता हुन्छ।",
- footer:"DukaanAgent, Pasal Manager द्वारा (pasalmanagers.com, लाइभ)। क्रिएट AI एजेन्ट्स च्याम्पियनशिप, दुबई चेम्बर अफ डिजिटल इकोनोमीका लागि प्रोटोटाइप। फ्रि-टियर डेमो — कुनै पेड API छैन। संस्करण 2026-12-27.3 (पूर्ण भाषा अनुवाद)।",
+ footer:"DukaanAgent, Pasal Manager द्वारा (pasalmanagers.com, लाइभ)। क्रिएट AI एजेन्ट्स च्याम्पियनशिप, दुबई चेम्बर अफ डिजिटल इकोनोमीका लागि प्रोटोटाइप। फ्रि-टियर डेमो — कुनै पेड API छैन। संस्करण 2026-12-27.4 (पूर्ण भाषा अनुवाद)।",
  ledgerSub:c=>`नमुना पसल: ${c.shop}। ग्राहकहरूलाई उनीहरूकै भाषामा रिमाइन्डर जान्छ।`,
  greet:c=>`नमस्कार ${c.owner} जी। म DukaanAgent हुँ, तपाईंको पसलका लागि।\nभ्वाइस नोट वा बिलको फोटो पठाउनुहोस्, आफ्नै भाषामा — खाता, स्टक, बिल र रिमाइन्डर म सम्हाल्छु।\nगाइडेड डेमोबाट सुरु गर्नुहोस्, वा लेख्नुहोस्: “${c.creditName} लाई ${c.creditAmt} को उधारो लेखिदिनुहोस्”`,
  placeholder:c=>`प्रयास गर्नुहोस्: ${c.creditName} लाई ${c.creditAmt} को उधारो लेखिदिनुहोस्`,
@@ -385,7 +385,7 @@ ar:{eyebrow:"بطولة إنشاء وكلاء الذكاء الاصطناعي ·
  ledger:"دفتر الديون",stock:"مراقبة المخزون",stockSub:"تظهر علامات إعادة الطلب قبل نفاد الصنف، لا بعده.",
  today:"اليوم في المتجر",sales:"المبيعات المسجلة",collected:"النقد المحصّل",outstanding:"إجمالي المستحق",
  audit:"سجل التدقيق",auditSub:"لا شيء يغادر المتجر دون اعتماد المالك. كل إجراء مسجل هنا.",
- footer:"DukaanAgent من Pasal Manager ‏(pasalmanagers.com، مباشر). نموذج أولي لبطولة إنشاء وكلاء الذكاء الاصطناعي، غرفة دبي للاقتصاد الرقمي. عرض مجاني — لا واجهات مدفوعة. الإصدار 2026-12-27.3 (ترجمة لغة كاملة).",
+ footer:"DukaanAgent من Pasal Manager ‏(pasalmanagers.com، مباشر). نموذج أولي لبطولة إنشاء وكلاء الذكاء الاصطناعي، غرفة دبي للاقتصاد الرقمي. عرض مجاني — لا واجهات مدفوعة. الإصدار 2026-12-27.4 (ترجمة لغة كاملة).",
  ledgerSub:c=>`متجر تجريبي: ${c.shop}. يتم تذكير العملاء بلغتهم الخاصة.`,
  greet:c=>`مرحباً ${c.owner}. أنا DukaanAgent، لمتجرك.\nأرسل ملاحظة صوتية أو صورة فاتورة، بلغتك الخاصة — سأتولى دفتر الديون والمخزون والفواتير والتذكيرات.\nابدأ بالعرض التوضيحي الموجّه، أو اكتب: «أضف ${c.creditAmt} ديناً لـ ${c.creditName}»`,
  placeholder:c=>`جرّب: أضف ${c.creditAmt} ديناً لـ ${c.creditName}`,
@@ -421,10 +421,11 @@ ar:{eyebrow:"بطولة إنشاء وكلاء الذكاء الاصطناعي ·
 const t=()=>T[lang];
 const money=n=>C.cur==="₹"?"₹"+n:C.cur+" "+n;
 function time(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function msg(text,who="agent",label){
   const d=document.createElement("div");
   d.className="msg "+who;
-  d.innerHTML=(label?`<span class="lbl">${label}</span>`:"")+text.replace(/\n/g,"<br>")+`<small>${time()}</small>`;
+  d.innerHTML=(label?`<span class="lbl">${esc(label)}</span>`:"")+esc(text).replace(/\n/g,"<br>")+`<small>${time()}</small>`;
   $("chat").appendChild(d);$("chat").scrollTop=1e6;return d;
 }
 function audit(x){state.log.unshift(time()+" · "+x);$("log").innerHTML=state.log.map(y=>`<div>${y}</div>`).join("")}
@@ -518,11 +519,20 @@ function handle(text){
   msg(text,"me");const s=text.toLowerCase();
   if(/hisaab|closing|report|हिसाब|रिपोर्ट|حساب|تقرير/.test(s))return setTimeout(demoClosing,500);
   if(/reminder|yaad|रिमाइंडर|रिमाइन्डर|تذكير/.test(s))return setTimeout(demoReminder,500);
-  const m=s.match(/([a-z]+)\s+(?:ko|lai)?\s*(\d+)/)||s.match(/(\d+).*?([a-z]+)/);
-  if(m&&/udhaar|credit|likh|lekhi|diya|diyeko|उधार|लिख|उधारो|लेखि|دين/.test(s)){
-    const name=m[1].match(/\d/)?m[2]:m[1],amt=+(m[1].match(/\d/)?m[1]:m[2]);
-    return setTimeout(()=>{const c=addCredit(name[0].toUpperCase()+name.slice(1),amt);
-      msg(t().entryReply(c),"agent",t().ledgerUpdated)},500);
+  if(/udhaar|credit|likh|lekhi|diya|diyeko|उधार|लिख|उधारो|लेखि|دين/.test(s)){
+    // "Add 200 credit for Fatima" / "200 credit for Fatima" / "Ramesh ko 500 ka udhaar" / "500 udhaar Ramesh"
+    const forM=s.match(/(\d+)[^a-z]*?(?:credit|udhaar)?[^a-z]*?for\s+([a-z]+)/);
+    const koM=s.match(/([a-z]+)\s+(?:ko|lai)\s+(\d+)/);
+    const plainM=s.match(/([a-z]+)\s+(\d+)/);
+    const stop=new Set(["add","credit","udhaar","likh","do","ka","ko","lai","for","the","aaj","reminder","hisaab"]);
+    let name,amt;
+    if(forM){amt=+forM[1];name=forM[2]}
+    else if(koM&&!stop.has(koM[1])){name=koM[1];amt=+koM[2]}
+    else if(plainM&&!stop.has(plainM[1])){name=plainM[1];amt=+plainM[2]}
+    if(name&&amt){
+      return setTimeout(()=>{const c=addCredit(name[0].toUpperCase()+name.slice(1),amt);
+        msg(t().entryReply(c),"agent",t().ledgerUpdated)},500);
+    }
   }
   // Devanagari/Arabic credit command: name from sample shop + number in text
   const num=s.match(/\d+/);
