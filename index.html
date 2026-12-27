@@ -29,7 +29,9 @@
   .badge{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow)}
   .badge b{color:var(--ink)}
   .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .lang{background:var(--card);color:var(--muted);border:1px solid var(--line);padding:8px 14px;font-size:13px;font-weight:600}
+  .lang,.ctry{background:var(--card);color:var(--muted);border:1px solid var(--line);padding:8px 14px;font-size:13px;font-weight:600}
+  .ctry{border-radius:999px}
+  .ctry.active{background:var(--ink);border-color:var(--ink);color:#fff}
   .lang:hover{border-color:#c4d2c7;color:var(--ink)}
   .lang.active{background:var(--green);border-color:var(--green);color:#fff}
 
@@ -116,10 +118,11 @@
   <div>
     <p class="eyebrow">Create AI Agents Championship &middot; Societal category</p>
     <div class="logo">Dukaan<span>Agent</span></div>
-    <p class="tag" data-i="tag">The WhatsApp agent for the world's smallest shops. Voice note in — ledger, stock alerts, approved payment reminders and daily closing report out. No app to learn. No English needed.</p>
+    <p class="tag" data-i="tag">The WhatsApp agent for the world's smallest shops — built for Dubai's expat-run micro-retail, ready for India and Nepal. Voice note in: ledger, stock alerts, VAT-ready bills, approved reminders and closing report out. No app to learn. No English needed.</p>
   </div>
   <div class="head-side">
     <div class="badge">Working prototype &middot; <b>by Pasal Manager</b></div>
+    <div class="chips" id="countries" aria-label="Country"></div>
     <div class="chips" id="langs" aria-label="Language"></div>
   </div>
 </header>
@@ -135,7 +138,7 @@
       <button class="mic" id="mic" title="Voice input (browser speech recognition)" aria-label="Voice input">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.5"/></svg>
       </button>
-      <input type="text" id="inp" placeholder="Try: Ramesh ko 500 ka udhaar likh do">
+      <input type="text" id="inp" placeholder="">
       <button class="send" id="send" data-i="send">Send</button>
     </div>
   </section>
@@ -162,7 +165,7 @@
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h13a1.5 1.5 0 0 1 1.5 1.5v15.5H6.5A1.5 1.5 0 0 1 5 19z"/><path d="M5 19a1.5 1.5 0 0 1 1.5-1.5h13"/><path d="M9 8h6M9 12h4"/></svg></span>
         <h2>Udhaar ledger</h2>
       </div>
-      <p class="sub">Sample shop: Sharma Kirana, Deira. Customers across four languages.</p>
+      <p class="sub" id="ledgerSub"></p>
       <div id="ledger"></div>
     </div>
 
@@ -205,18 +208,89 @@
 
 <script>
 const $=id=>document.getElementById(id);
-const state={sales:1840,collected:620,customers:[
-  {name:"Ramesh Kumar",bal:700,days:9,lang:"Hindi"},
-  {name:"Fatima Noor",bal:340,days:3,lang:"Arabic"},
-  {name:"Bikash Thapa",bal:520,days:12,lang:"Nepali"},
-  {name:"Joseph Mathew",bal:0,days:0,lang:"English"}],
+const COUNTRIES={
+ uae:{label:"UAE · Dubai",cur:"AED",shop:"Sharma General Trading, Deira, Dubai",owner:"Sharma ji",
+  ledgerSub:"Sample shop: Sharma General Trading, Deira, Dubai. Expat customers across six languages — Hindi, Urdu, Bengali, Malayalam, Arabic, English.",
+  sales:1840,collected:620,creditAmt:120,
+  customers:[
+   {name:"Ramesh Kumar",bal:210,days:9,lang:"Hindi"},
+   {name:"Fatima Noor",bal:340,days:3,lang:"Arabic"},
+   {name:"Mohammed Iqbal",bal:175,days:6,lang:"Urdu"},
+   {name:"Joseph Mathew",bal:95,days:2,lang:"Malayalam"},
+   {name:"Tanvir Ahmed",bal:0,days:0,lang:"Bengali"}],
+  stock:[{item:"Basmati rice 5kg",qty:6,days:2},{item:"Atta 10kg",qty:14,days:6},{item:"Cooking oil 1.5L",qty:9,days:3},{item:"Sugar 1kg",qty:22,days:11}],
+  voice:"“Ramesh ko 120 dirham ka udhaar likh do, atta aur tel diya hai.”",voiceLang:"Voice note · Hindi",
+  creditName:"Ramesh",items:"atta + tel",
+  khata:[["Ramesh","210"],["Fatima","340"],["Iqbal","175"]],
+  bill:"Supplier bill — Rice 5kg x 20, Oil 1.5L x 12, VAT 5% shown, TRN on bill (sample)",
+  billNote:"VAT-ready bill read: 5% VAT line and supplier TRN captured for your VAT file. Stock update: Rice 26, Oil 21.",
+  reminderIdx:1,
+  reminderDraft:c=>`مرحباً ${c.name.split(" ")[0]}، من Sharma General Trading — لديك رصيد مستحق قدره ${c.bal} درهم. يرجى السداد عندما يناسبك. شكراً لك.`,
+  greet:"Namaste Sharma ji. Main DukaanAgent hu — Deira ki dukaan ke liye.\nVoice note ya bill ki photo bhejo, Hindi, Urdu, Arabic, Malayalam, Bengali ya English me — khata, stock, VAT-ready bill aur reminder main sambhalunga.\nGuided demo se shuru karo, ya likho: “Ramesh ko 120 ka udhaar likh do”",
+  placeholder:"Try: Ramesh ko 120 ka udhaar likh do"},
+ india:{label:"India",cur:"₹",shop:"Sharma Kirana, Dwarka, Delhi",owner:"Sharma ji",
+  ledgerSub:"Sample shop: Sharma Kirana, Dwarka, Delhi. Customers in Hindi and English.",
+  sales:18400,collected:6200,creditAmt:500,
+  customers:[
+   {name:"Ramesh Kumar",bal:700,days:9,lang:"Hindi"},
+   {name:"Sunita Devi",bal:340,days:3,lang:"Hindi"},
+   {name:"Amit Singh",bal:520,days:12,lang:"Hindi"},
+   {name:"Priya Sharma",bal:0,days:0,lang:"English"}],
   stock:[{item:"Atta 10kg",qty:6,days:2},{item:"Rice 5kg",qty:14,days:6},{item:"Cooking oil 1L",qty:9,days:3},{item:"Sugar 1kg",qty:22,days:11}],
-  log:[]};
+  voice:"“Ramesh ko 500 ka udhaar likh do, atta aur tel diya hai.”",voiceLang:"Voice note · Hindi",
+  creditName:"Ramesh",items:"atta + tel",
+  khata:[["Ramesh","700"],["Sunita","340"],["Amit","520"]],
+  bill:"Supplier bill — Atta 10kg x 20, Oil 1L x 12, GST shown (sample)",
+  billNote:"GST bill read and filed. Stock update: Atta 26, Oil 21.",
+  reminderIdx:0,
+  reminderDraft:c=>`Namaste ${c.name.split(" ")[0]} ji, Sharma Kirana se — aapka ₹${c.bal} ka khata baki hai. Jab suvidha ho, de dijiyega. Dhanyavaad.`,
+  greet:"Namaste Sharma ji. Main DukaanAgent hu.\nVoice note ya bill ki photo bhejo — khata, stock aur reminder main sambhalunga.\nGuided demo se shuru karo, ya likho: “Ramesh ko 500 ka udhaar likh do”",
+  placeholder:"Try: Ramesh ko 500 ka udhaar likh do"},
+ nepal:{label:"Nepal",cur:"NPR",shop:"Thapa Pasal, Dharan",owner:"Thapa ji",
+  ledgerSub:"Sample shop: Thapa Pasal, Dharan, Nepal. Customers in Nepali and Hindi.",
+  sales:24600,collected:8300,creditAmt:800,
+  customers:[
+   {name:"Bikash Thapa",bal:1520,days:12,lang:"Nepali"},
+   {name:"Sita Gurung",bal:940,days:4,lang:"Nepali"},
+   {name:"Ramesh Kumar",bal:700,days:9,lang:"Hindi"},
+   {name:"Anita Rai",bal:0,days:0,lang:"Nepali"}],
+  stock:[{item:"Chamal 25kg",qty:6,days:2},{item:"Pitho 10kg",qty:14,days:6},{item:"Tel 1L",qty:9,days:3},{item:"Chini 1kg",qty:22,days:11}],
+  voice:"“Bikash lai 800 ko udhaar lekhi dinus, chamal ra tel diyeko chha.”",voiceLang:"Voice note · Nepali",
+  creditName:"Bikash",items:"chamal + tel",
+  khata:[["Bikash","1520"],["Sita","940"],["Ramesh","700"]],
+  bill:"Supplier bill — Chamal 25kg x 10, Tel 1L x 12 (sample)",
+  billNote:"Bill padhiyo, file gariyo. Stock update: Chamal 16, Tel 21.",
+  reminderIdx:0,
+  reminderDraft:c=>`Namaskar ${c.name.split(" ")[0]} ji, Thapa Pasal bata — tapaaiko NPR ${c.bal} khata baanki chha. Suvidha huda tiridinuhola. Dhanyabaad.`,
+  greet:"Namaskar Thapa ji. Ma DukaanAgent hu.\nVoice note wa bill ko photo pathaunuhos — khata, stock ra reminder ma sambhalchhu.\nGuided demo bata suru garnuhos, wa lekhnuhos: “Bikash lai 800 ko udhaar lekhi dinus”",
+  placeholder:"Try: Bikash lai 800 ko udhaar lekhi dinus"}
+};
+let country="uae", C, state;
+function loadCountry(k){
+  country=k; const src=COUNTRIES[k];
+  C=src;
+  state={sales:src.sales,collected:src.collected,
+    customers:JSON.parse(JSON.stringify(src.customers)),
+    stock:JSON.parse(JSON.stringify(src.stock)),log:[]};
+  $("ledgerSub").textContent=src.ledgerSub;
+  $("inp").placeholder=src.placeholder;
+  document.querySelectorAll(".ctry").forEach(b=>b.classList.toggle("active",b.dataset.c===k));
+  $("chat").innerHTML="";
+  render();
+  audit(`Demo shop loaded: ${src.shop} (sample data, ${src.cur})`);
+  msg(src.greet,"agent","DukaanAgent · "+src.label);
+}
+Object.keys(COUNTRIES).forEach(k=>{
+  const b=document.createElement("button");
+  b.className="ctry"; b.dataset.c=k; b.textContent=COUNTRIES[k].label;
+  b.onclick=()=>loadCountry(k);
+  $("countries").appendChild(b);
+});
 const I={
-  en:{tag:"The WhatsApp agent for the world's smallest shops. Voice note in — ledger, stock alerts, approved payment reminders and daily closing report out. No app to learn. No English needed.",online:"online · by Pasal Manager",send:"Send"},
-  hi:{tag:"Duniya ki sabse chhoti dukaanon ke liye WhatsApp agent. Voice note bhejo — khata, stock alert, approved reminder aur din ki report milegi. App seekhna nahi, English bhi nahi chahiye.",online:"online · Pasal Manager dwara",send:"Bhejo"},
-  ne:{tag:"Sansarka sabai bhanda sana pasalharuka lagi WhatsApp agent. Voice note pathaunuhos — khata, stock alert, approved reminder ra dinako report paunuhunchha.",online:"online · Pasal Manager bata",send:"Pathaunuhos"},
-  ar:{tag:"وكيل واتساب لأصغر المتاجر في العالم. أرسل ملاحظة صوتية — دفتر ديون وتنبيهات مخزون وتذكيرات معتمدة وتقرير إغلاق يومي.",online:"متصل · من Pasal Manager",send:"إرسال"}};
+  en:{tag:"The WhatsApp agent for the world's smallest shops — built for Dubai's expat-run micro-retail, ready for India and Nepal. Voice note in: ledger, stock alerts, VAT-ready bills, approved reminders and closing report out. No app to learn. No English needed.",online:"online · by Pasal Manager",send:"Send"},
+  hi:{tag:"Duniya ki sabse chhoti dukaanon ke liye WhatsApp agent — Dubai ke expat dukandaaron ke liye bana, India aur Nepal ke liye bhi taiyaar. Voice note bhejo: khata, stock alert, VAT-ready bill, approved reminder aur din ki report milegi.",online:"online · Pasal Manager dwara",send:"Bhejo"},
+  ne:{tag:"Sansarka sabai bhanda sana pasalharuka lagi WhatsApp agent — Dubai ka expat pasaleka lagi baneko, Nepal ra India ka lagi pani taiyaar. Voice note pathaunuhos: khata, stock alert, approved reminder ra dinako report paunuhunchha.",online:"online · Pasal Manager bata",send:"Pathaunuhos"},
+  ar:{tag:"وكيل واتساب لأصغر المتاجر في العالم — مصمم لمتاجر دبي الصغيرة التي يديرها مقيمون، وجاهز للهند ونيبال. أرسل ملاحظة صوتية: دفتر ديون وتنبيهات مخزون وفواتير جاهزة لضريبة القيمة المضافة وتذكيرات معتمدة وتقرير إغلاق.",online:"متصل · من Pasal Manager",send:"إرسال"}};
 let lang="en";
 ["en","hi","ne","ar"].forEach(l=>{
   const b=document.createElement("button");
@@ -229,6 +303,7 @@ let lang="en";
     document.body.dir=l=="ar"?"rtl":"ltr";};
   $("langs").appendChild(b);
 });
+const money=n=>C.cur==="₹"?"₹"+n:C.cur+" "+n;
 function time(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
 function msg(text,who="agent",label){
   const d=document.createElement("div");
@@ -239,71 +314,72 @@ function msg(text,who="agent",label){
 function audit(t){state.log.unshift(time()+" · "+t);$("log").innerHTML=state.log.map(x=>`<div>${x}</div>`).join("")}
 function render(){
   $("ledger").innerHTML=state.customers.map(c=>
-    `<div class="row"><div><b>${c.name}</b><div class="muted">${c.lang}${c.days?` · ${c.days} days due`:" · settled"}</div></div><div class="amt ${c.bal?"due":"ok"}">AED ${c.bal}</div></div>`).join("");
+    `<div class="row"><div><b>${c.name}</b><div class="muted">${c.lang}${c.days?` · ${c.days} days due`:" · settled"}</div></div><div class="amt ${c.bal?"due":"ok"}">${money(c.bal)}</div></div>`).join("");
   $("stock").innerHTML=state.stock.map(s=>
     `<div class="row"><div><b>${s.item}</b><div class="muted">${s.qty} left · finishes in about ${s.days} days</div><div class="progress ${s.days<=3?"low":""}"><i style="width:${Math.min(100,s.days*9)}%"></i></div></div><span class="pill ${s.days<=3?"reorder":"fine"}">${s.days<=3?"REORDER":"OK"}</span></div>`).join("");
-  $("kSales").textContent="AED "+state.sales;
-  $("kCollect").textContent="AED "+state.collected;
-  $("kOut").textContent="AED "+state.customers.reduce((a,c)=>a+c.bal,0);
+  $("kSales").textContent=money(state.sales);
+  $("kCollect").textContent=money(state.collected);
+  $("kOut").textContent=money(state.customers.reduce((a,c)=>a+c.bal,0));
 }
 function addCredit(name,amt){
   let c=state.customers.find(x=>x.name.toLowerCase().includes(name.toLowerCase()));
   if(!c){c={name,bal:0,days:0,lang:"Hindi"};state.customers.push(c)}
   c.bal+=amt;state.sales+=amt;render();
-  audit(`Ledger entry: ${c.name} +AED ${amt}, balance AED ${c.bal}`);
+  audit(`Ledger entry: ${c.name} +${money(amt)}, balance ${money(c.bal)}`);
   return c;
 }
 function demoVoice(){
-  msg("“Ramesh ko 500 ka udhaar likh do, atta aur tel diya hai.”","me","Voice note · Hindi");
-  setTimeout(()=>{const c=addCredit("Ramesh",500);
-    msg(`Likh diya, Sharma ji.\nRamesh Kumar — AED 500 udhaar (atta + tel).\nNaya balance: AED ${c.bal}. ${c.days} din se purana bhi hai — reminder bhejun? Pehle aap approve karenge.`,"agent","Ledger updated")},600);
+  msg(C.voice,"me",C.voiceLang);
+  setTimeout(()=>{const c=addCredit(C.creditName,C.creditAmt);
+    msg(`Likh diya, ${C.owner}.\n${c.name} — ${money(C.creditAmt)} udhaar (${C.items}).\nNaya balance: ${money(c.bal)}. ${c.days} din se purana bhi hai — reminder bhejun? Pehle aap approve karenge.`,"agent","Ledger updated")},600);
 }
 function demoKhata(){
   msg("Handwritten khata page (sample)","me","Photo");
   const d=document.createElement("div");d.className="card-in";
-  d.innerHTML=`<div class="khata">Ramesh — 500<br>Fatima — 340<br>Bikash — 520<br><small>SAMPLE HANDWRITTEN PAGE</small></div>`;
+  d.innerHTML=`<div class="khata">${C.khata.map(r=>r[0]+" — "+r[1]).join("<br>")}<br><small>SAMPLE HANDWRITTEN PAGE · ${C.cur}</small></div>`;
   $("chat").appendChild(d);$("chat").scrollTop=1e6;
   setTimeout(()=>{
-    msg("Page padh liya (simulated OCR, sample data):\n– Ramesh Kumar — AED 500\n– Fatima Noor — AED 340\n– Bikash Thapa — AED 520\nTeeno balances ledger me match/update kar diye. Galti ho to boliye, undo kar dunga.","agent","Khata page read");
-    audit("Khata photo read (simulated OCR): 3 balances verified")},700);
+    msg("Page padh liya (simulated OCR, sample data):\n"+C.khata.map(r=>"– "+r[0]+" — "+money(+r[1])).join("\n")+"\nTeeno balances ledger me match/update kar diye. Galti ho to boliye, undo kar dunga.","agent","Khata page read");
+    audit("Khata photo read (simulated OCR): balances verified")},700);
 }
 function demoStock(){
-  msg("Supplier bill — Atta 10kg x 20, Oil 1L x 12 (sample)","me","Photo");
+  msg(C.bill,"me","Photo");
   setTimeout(()=>{
     state.stock[0].qty+=20;state.stock[0].days=8;
     state.stock[2].qty+=12;state.stock[2].days=7;render();
-    msg("Stock update ho gaya: Atta 26, Oil 21.\nDhyaan dein: Rice 6 din me khatm hoga — supplier ko reorder draft bana dun? Bhejna aapke approve karne par hi hoga.","agent","Stock updated");
-    audit("Supplier bill processed: stock updated, reorder draft prepared (not sent)")},700);
+    msg(C.billNote+"\nDhyaan dein: "+state.stock[1].item+" "+state.stock[1].days+" din me khatm hoga — supplier ko reorder draft bana dun? Bhejna aapke approve karne par hi hoga.","agent","Stock updated");
+    audit("Supplier bill processed"+(country==="uae"?" (VAT 5% + TRN captured)":"")+": stock updated, reorder draft prepared (not sent)")},700);
 }
 function demoReminder(){
-  const c=state.customers[0];
-  msg(`Collections: ${c.name} ka AED ${c.bal} baki hai, ${c.days} din ho gaye.\n\nReminder draft (${c.lang}):\n“Namaste ${c.name.split(" ")[0]} ji, Sharma Kirana se — aapka AED ${c.bal} ka khata baki hai. Jab suvidha ho, de dijiyega. Dhanyavaad.”\n\nBhejun? Nothing is sent without your approval.`,"agent","Approval needed");
+  const c=state.customers[C.reminderIdx];
+  msg(`Collections: ${c.name} ka ${money(c.bal)} baki hai, ${c.days} din ho gaye.\n\nReminder draft (${c.lang}):\n“${C.reminderDraft(c)}”\n\nBhejun? Nothing is sent without your approval.`,"agent","Approval needed");
   const d=document.createElement("div");d.className="card-in";
   d.innerHTML=`<button class="approve">Approve and send</button> <button class="reject">Not now</button>`;
   $("chat").appendChild(d);$("chat").scrollTop=1e6;
   d.querySelector(".approve").onclick=()=>{d.remove();
     msg(`Reminder bhej diya ${c.name} ko (${c.lang}).\nAudit log me entry ho gayi.`,"agent","Sent with approval");
-    audit(`Owner APPROVED reminder to ${c.name} (AED ${c.bal}, ${c.lang}) — sent`)};
+    audit(`Owner APPROVED reminder to ${c.name} (${money(c.bal)}, ${c.lang}) — sent`)};
   d.querySelector(".reject").onclick=()=>{d.remove();
     msg("Theek hai, nahi bheja. Kal phir poochhunga.","agent","Not sent");
     audit(`Owner DECLINED reminder to ${c.name} — nothing sent`)};
 }
 function demoClosing(){
   const out=state.customers.reduce((a,c)=>a+c.bal,0);
-  msg(`Aaj ka hisaab, Sharma ji:\n– Sales: AED ${state.sales}\n– Cash collected: AED ${state.collected}\n– Total udhaar baki: AED ${out}\n– Sabse purana: Bikash Thapa (12 din)\n– Reorder: Rice (6 din me khatm)\nKal subah collections list bhej dunga. Shubh raatri.`,"agent","Daily closing report");
+  const oldest=[...state.customers].sort((a,b)=>b.days-a.days)[0];
+  msg(`Aaj ka hisaab, ${C.owner} (${C.shop}):\n– Sales: ${money(state.sales)}\n– Cash collected: ${money(state.collected)}\n– Total udhaar baki: ${money(out)}\n– Sabse purana: ${oldest.name} (${oldest.days} din)\n– Reorder: ${state.stock[1].item} (${state.stock[1].days} din me khatm)`+(country==="uae"?"\n– VAT file: aaj ke bills VAT-ready save ho gaye":"")+"\nKal subah collections list bhej dunga. Shubh raatri.","agent","Daily closing report");
   audit("Daily closing report generated");
 }
 function handle(text){
   msg(text,"me");const t=text.toLowerCase();
-  const m=t.match(/([a-z]+)\s+(?:ko|लाई)?\s*(\d+)/)||t.match(/(\d+).*?([a-z]+)/);
-  if(/hisaab|closing|report|आज/.test(t))return setTimeout(demoClosing,500);
+  const m=t.match(/([a-z]+)\s+(?:ko|lai)?\s*(\d+)/)||t.match(/(\d+).*?([a-z]+)/);
+  if(/hisaab|closing|report/.test(t))return setTimeout(demoClosing,500);
   if(/reminder|yaad/.test(t))return setTimeout(demoReminder,500);
-  if(m&&/udhaar|credit|likh|दियो|diya/.test(t)){
+  if(m&&/udhaar|credit|likh|lekhi|diya|diyeko/.test(t)){
     const name=m[1].match(/\d/)?m[2]:m[1],amt=+(m[1].match(/\d/)?m[1]:m[2]);
     return setTimeout(()=>{const c=addCredit(name[0].toUpperCase()+name.slice(1),amt);
-      msg(`Likh diya: ${c.name} +AED ${amt}. Naya balance AED ${c.bal}.`,"agent","Ledger updated")},500);
+      msg(`Likh diya: ${c.name} +${money(amt)}. Naya balance ${money(c.bal)}.`,"agent","Ledger updated")},500);
   }
-  setTimeout(()=>msg("Samajh gaya. Aap aise bol sakte hain:\n– “Ramesh ko 500 ka udhaar likh do”\n– “Reminder bhejo”\n– “Aaj ka hisaab bhejo”\nYa upar guided demo tap kijiye."),500);
+  setTimeout(()=>msg("Samajh gaya. Aap aise bol sakte hain:\n– “"+C.placeholder.replace("Try: ","")+"”\n– “Reminder bhejo”\n– “Aaj ka hisaab bhejo”\nYa upar guided demo tap kijiye."),500);
 }
 $("send").onclick=()=>{const v=$("inp").value.trim();if(v){$("inp").value="";handle(v)}};
 $("inp").onkeydown=e=>{if(e.key=="Enter")$("send").click()};
@@ -314,11 +390,9 @@ $("mic").onclick=()=>{
   r.lang=lang=="hi"?"hi-IN":lang=="ne"?"ne-NP":lang=="ar"?"ar-AE":"en-IN";
   r.onresult=e=>handle(e.results[0][0].transcript);
   r.start();
-  msg("Sun raha hu. Boliye: “Ramesh ko 500 ka udhaar likh do”","agent","Listening");
+  msg("Sun raha hu. Boliye: “"+C.placeholder.replace("Try: ","")+"”","agent","Listening");
 };
-render();
-audit("Demo shop loaded (sample data)");
-msg("Namaste Sharma ji. Main DukaanAgent hu.\nVoice note ya bill ki photo bhejo — khata, stock aur reminder main sambhalunga.\nGuided demo se shuru karo, ya likho: “Ramesh ko 500 ka udhaar likh do”","agent","DukaanAgent");
+loadCountry("uae");
 </script>
 </body>
 </html>
