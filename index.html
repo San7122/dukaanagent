@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="dukaanagent-version" content="2026-12-27.2-english-default">
+<meta name="dukaanagent-version" content="2026-12-27.3-full-i18n">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DukaanAgent — WhatsApp agent for the world's smallest shops</title>
 <meta name="description" content="Voice note in. Ledger, stock alerts, approved reminders and closing report out. By Pasal Manager.">
@@ -120,12 +120,12 @@
 
 <header>
   <div>
-    <p class="eyebrow">Create AI Agents Championship &middot; Societal category</p>
+    <p class="eyebrow" data-i="eyebrow">Create AI Agents Championship &middot; Societal category</p>
     <div class="logo">Dukaan<span>Agent</span></div>
-    <p class="tag" data-i="tag">The WhatsApp agent for the world's smallest shops — built for Dubai's expat-run micro-retail, ready for India and Nepal. Voice note in: ledger, stock alerts, VAT-ready bills, approved reminders and closing report out. No app to learn. No English needed.</p>
+    <p class="tag" data-i="tag"></p>
   </div>
   <div class="head-side">
-    <div class="badge">Working prototype &middot; <b>by Pasal Manager</b></div>
+    <div class="badge" data-i="badge"></div>
     <div class="chips" id="countries" aria-label="Country"></div>
     <div class="chips" id="langs" aria-label="Language"></div>
   </div>
@@ -135,15 +135,15 @@
   <section class="phone" aria-label="WhatsApp demo">
     <div class="wa-head">
       <div class="avatar" aria-hidden="true">D</div>
-      <div><b>DukaanAgent</b><small data-i="online">online &middot; by Pasal Manager</small></div>
+      <div><b>DukaanAgent</b><small data-i="online"></small></div>
     </div>
     <div class="chat" id="chat"></div>
     <div class="inputbar">
-      <button class="mic" id="mic" title="Voice input (browser speech recognition)" aria-label="Voice input">
+      <button class="mic" id="mic" title="Voice input" aria-label="Voice input">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.5"/></svg>
       </button>
       <input type="text" id="inp" placeholder="">
-      <button class="send" id="send" data-i="send">Send</button>
+      <button class="send" id="send" data-i="send"></button>
     </div>
   </section>
 
@@ -151,23 +151,23 @@
     <div class="panel">
       <div class="panel-head">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg></span>
-        <h2>Guided demo</h2>
+        <h2 data-i="guided"></h2>
       </div>
-      <p class="sub">Run the five steps in order. Each one writes real state to the ledger, stock, approvals and audit log below.</p>
+      <p class="sub" data-i="guidedSub"></p>
       <div class="steps">
-        <button class="step" onclick="demoVoice()"><span class="n">Step 1</span><span class="t">Voice-note udhaar entry</span></button>
-        <button class="step" onclick="demoKhata()"><span class="n">Step 2</span><span class="t">Handwritten khata photo</span></button>
-        <button class="step" onclick="demoStock()"><span class="n">Step 3</span><span class="t">Supplier bill to stock alert</span></button>
-        <button class="step" onclick="demoReminder()"><span class="n">Step 4</span><span class="t">Reminder, approval gate</span></button>
-        <button class="step" onclick="demoClosing()"><span class="n">Step 5</span><span class="t">Daily closing report</span></button>
+        <button class="step" onclick="demoVoice()"><span class="n" data-i="step1n"></span><span class="t" data-i="step1"></span></button>
+        <button class="step" onclick="demoKhata()"><span class="n" data-i="step2n"></span><span class="t" data-i="step2"></span></button>
+        <button class="step" onclick="demoStock()"><span class="n" data-i="step3n"></span><span class="t" data-i="step3"></span></button>
+        <button class="step" onclick="demoReminder()"><span class="n" data-i="step4n"></span><span class="t" data-i="step4"></span></button>
+        <button class="step" onclick="demoClosing()"><span class="n" data-i="step5n"></span><span class="t" data-i="step5"></span></button>
       </div>
-      <p class="note">Judge demo: the WhatsApp interface is simulated in the browser and no paid APIs are used. Balances, stock, approvals and the audit log update live. Sample shop data is labelled sample.</p>
+      <p class="note" data-i="judgeNote"></p>
     </div>
 
     <div class="panel">
       <div class="panel-head">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h13a1.5 1.5 0 0 1 1.5 1.5v15.5H6.5A1.5 1.5 0 0 1 5 19z"/><path d="M5 19a1.5 1.5 0 0 1 1.5-1.5h13"/><path d="M9 8h6M9 12h4"/></svg></span>
-        <h2>Udhaar ledger</h2>
+        <h2 data-i="ledger"></h2>
       </div>
       <p class="sub" id="ledgerSub"></p>
       <div id="ledger"></div>
@@ -176,46 +176,47 @@
     <div class="panel">
       <div class="panel-head">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span>
-        <h2>Stock watch</h2>
+        <h2 data-i="stock"></h2>
       </div>
-      <p class="sub">Reorder flags appear before an item runs out, not after.</p>
+      <p class="sub" data-i="stockSub"></p>
       <div id="stock"></div>
     </div>
 
     <div class="panel">
       <div class="panel-head">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
-        <h2>Today at the shop</h2>
+        <h2 data-i="today"></h2>
       </div>
       <div class="kpis">
-        <div class="kpi"><b id="kSales">AED 0</b><small>Sales recorded</small></div>
-        <div class="kpi"><b id="kCollect">AED 0</b><small>Cash collected</small></div>
-        <div class="kpi"><b id="kOut">AED 0</b><small>Total outstanding</small></div>
+        <div class="kpi"><b id="kSales"></b><small data-i="sales"></small></div>
+        <div class="kpi"><b id="kCollect"></b><small data-i="collected"></small></div>
+        <div class="kpi"><b id="kOut"></b><small data-i="outstanding"></small></div>
       </div>
     </div>
 
     <div class="panel">
       <div class="panel-head">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span>
-        <h2>Audit log</h2>
+        <h2 data-i="audit"></h2>
       </div>
-      <p class="sub">Nothing leaves the shop without the owner's approval. Every action is recorded here.</p>
+      <p class="sub" data-i="auditSub"></p>
       <div class="log" id="log"></div>
     </div>
   </main>
 </div>
 
 <footer>
-  <p class="note">DukaanAgent by Pasal Manager (pasalmanagers.com, live). Prototype for the Create AI Agents Championship, Dubai Chamber of Digital Economy. Free-tier demo — no paid APIs used. Version 2026-12-27.2 (English default). If you still see an older design, close this tab and reopen the link to bypass the cached copy.</p>
+  <p class="note" data-i="footer"></p>
 </footer>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
+let lang="en", country="uae", C, state;
+
 const COUNTRIES={
- uae:{label:"UAE · Dubai",cur:"AED",shop:"Sharma General Trading, Deira, Dubai",owner:"Sharma ji",
-  ledgerSub:"Sample shop: Sharma General Trading, Deira, Dubai. Expat customers across six languages — Hindi, Urdu, Bengali, Malayalam, Arabic, English.",
-  sales:1840,collected:620,creditAmt:120,
+ uae:{label:"UAE · Dubai",cur:"AED",shop:"Sharma General Trading, Deira, Dubai",owner:"Sharma",
+  sales:1840,collected:620,creditAmt:120,creditName:"Ramesh",reminderIdx:1,
   customers:[
    {name:"Ramesh Kumar",bal:210,days:9,lang:"Hindi"},
    {name:"Fatima Noor",bal:340,days:3,lang:"Arabic"},
@@ -223,90 +224,201 @@ const COUNTRIES={
    {name:"Joseph Mathew",bal:95,days:2,lang:"Malayalam"},
    {name:"Tanvir Ahmed",bal:0,days:0,lang:"Bengali"}],
   stock:[{item:"Basmati rice 5kg",qty:6,days:2},{item:"Atta 10kg",qty:14,days:6},{item:"Cooking oil 1.5L",qty:9,days:3},{item:"Sugar 1kg",qty:22,days:11}],
-  voice:"“Ramesh ko 120 dirham ka udhaar likh do, atta aur tel diya hai.”",voiceLang:"Voice note · Hindi",
-  creditName:"Ramesh",items:"atta + tel",
   khata:[["Ramesh","210"],["Fatima","340"],["Iqbal","175"]],
-  bill:"Supplier bill — Rice 5kg x 20, Oil 1.5L x 12, VAT 5% shown, TRN on bill (sample)",
-  billNote:"VAT-ready bill read: 5% VAT line and supplier TRN captured for your VAT file. Stock update: Rice 26, Oil 21.",
-  reminderIdx:1,
-  reminderDraft:c=>`مرحباً ${c.name.split(" ")[0]}، من Sharma General Trading — لديك رصيد مستحق قدره ${c.bal} درهم. يرجى السداد عندما يناسبك. شكراً لك.`,
-  greet:"Namaste Sharma ji. Main DukaanAgent hu — Deira ki dukaan ke liye.\nVoice note ya bill ki photo bhejo, Hindi, Urdu, Arabic, Malayalam, Bengali ya English me — khata, stock, VAT-ready bill aur reminder main sambhalunga.\nGuided demo se shuru karo, ya likho: “Ramesh ko 120 ka udhaar likh do”",
-  placeholder:"Try: Ramesh ko 120 ka udhaar likh do"},
- india:{label:"India",cur:"₹",shop:"Sharma Kirana, Dwarka, Delhi",owner:"Sharma ji",
-  ledgerSub:"Sample shop: Sharma Kirana, Dwarka, Delhi. Customers in Hindi and English.",
-  sales:18400,collected:6200,creditAmt:500,
+  reminderDraft:c=>`مرحباً ${c.name.split(" ")[0]}، من Sharma General Trading — لديك رصيد مستحق قدره ${c.bal} درهم. يرجى السداد عندما يناسبك. شكراً لك.`},
+ india:{label:"India",cur:"₹",shop:"Sharma Kirana, Dwarka, Delhi",owner:"Sharma",
+  sales:18400,collected:6200,creditAmt:500,creditName:"Ramesh",reminderIdx:0,
   customers:[
    {name:"Ramesh Kumar",bal:700,days:9,lang:"Hindi"},
    {name:"Sunita Devi",bal:340,days:3,lang:"Hindi"},
    {name:"Amit Singh",bal:520,days:12,lang:"Hindi"},
    {name:"Priya Sharma",bal:0,days:0,lang:"English"}],
   stock:[{item:"Atta 10kg",qty:6,days:2},{item:"Rice 5kg",qty:14,days:6},{item:"Cooking oil 1L",qty:9,days:3},{item:"Sugar 1kg",qty:22,days:11}],
-  voice:"“Ramesh ko 500 ka udhaar likh do, atta aur tel diya hai.”",voiceLang:"Voice note · Hindi",
-  creditName:"Ramesh",items:"atta + tel",
   khata:[["Ramesh","700"],["Sunita","340"],["Amit","520"]],
-  bill:"Supplier bill — Atta 10kg x 20, Oil 1L x 12, GST shown (sample)",
-  billNote:"GST bill read and filed. Stock update: Atta 26, Oil 21.",
-  reminderIdx:0,
-  reminderDraft:c=>`Namaste ${c.name.split(" ")[0]} ji, Sharma Kirana se — aapka ₹${c.bal} ka khata baki hai. Jab suvidha ho, de dijiyega. Dhanyavaad.`,
-  greet:"Namaste Sharma ji. Main DukaanAgent hu.\nVoice note ya bill ki photo bhejo — khata, stock aur reminder main sambhalunga.\nGuided demo se shuru karo, ya likho: “Ramesh ko 500 ka udhaar likh do”",
-  placeholder:"Try: Ramesh ko 500 ka udhaar likh do"},
- nepal:{label:"Nepal",cur:"NPR",shop:"Thapa Pasal, Dharan",owner:"Thapa ji",
-  ledgerSub:"Sample shop: Thapa Pasal, Dharan, Nepal. Customers in Nepali and Hindi.",
-  sales:24600,collected:8300,creditAmt:800,
+  reminderDraft:c=>`Namaste ${c.name.split(" ")[0]} ji, Sharma Kirana se — aapka ₹${c.bal} ka khata baki hai. Jab suvidha ho, de dijiyega. Dhanyavaad.`},
+ nepal:{label:"Nepal",cur:"NPR",shop:"Thapa Pasal, Dharan",owner:"Thapa",
+  sales:24600,collected:8300,creditAmt:800,creditName:"Bikash",reminderIdx:0,
   customers:[
    {name:"Bikash Thapa",bal:1520,days:12,lang:"Nepali"},
    {name:"Sita Gurung",bal:940,days:4,lang:"Nepali"},
    {name:"Ramesh Kumar",bal:700,days:9,lang:"Hindi"},
    {name:"Anita Rai",bal:0,days:0,lang:"Nepali"}],
   stock:[{item:"Chamal 25kg",qty:6,days:2},{item:"Pitho 10kg",qty:14,days:6},{item:"Tel 1L",qty:9,days:3},{item:"Chini 1kg",qty:22,days:11}],
-  voice:"“Bikash lai 800 ko udhaar lekhi dinus, chamal ra tel diyeko chha.”",voiceLang:"Voice note · Nepali",
-  creditName:"Bikash",items:"chamal + tel",
   khata:[["Bikash","1520"],["Sita","940"],["Ramesh","700"]],
-  bill:"Supplier bill — Chamal 25kg x 10, Tel 1L x 12 (sample)",
-  billNote:"Bill padhiyo, file gariyo. Stock update: Chamal 16, Tel 21.",
-  reminderIdx:0,
-  reminderDraft:c=>`Namaskar ${c.name.split(" ")[0]} ji, Thapa Pasal bata — tapaaiko NPR ${c.bal} khata baanki chha. Suvidha huda tiridinuhola. Dhanyabaad.`,
-  greet:"Namaskar Thapa ji. Ma DukaanAgent hu.\nVoice note wa bill ko photo pathaunuhos — khata, stock ra reminder ma sambhalchhu.\nGuided demo bata suru garnuhos, wa lekhnuhos: “Bikash lai 800 ko udhaar lekhi dinus”",
-  placeholder:"Try: Bikash lai 800 ko udhaar lekhi dinus"}
+  reminderDraft:c=>`Namaskar ${c.name.split(" ")[0]} ji, Thapa Pasal bata — tapaaiko NPR ${c.bal} khata baanki chha. Suvidha huda tiridinuhola. Dhanyabaad.`}
 };
-let country="uae", C, state;
-function loadCountry(k){
-  country=k; const src=COUNTRIES[k];
-  C=src;
-  state={sales:src.sales,collected:src.collected,
-    customers:JSON.parse(JSON.stringify(src.customers)),
-    stock:JSON.parse(JSON.stringify(src.stock)),log:[]};
-  $("ledgerSub").textContent=src.ledgerSub;
-  $("inp").placeholder=src.placeholder;
-  document.querySelectorAll(".ctry").forEach(b=>b.classList.toggle("active",b.dataset.c===k));
-  $("chat").innerHTML="";
-  render();
-  audit(`Demo shop loaded: ${src.shop} (sample data, ${src.cur})`);
-  msg(src.greet,"agent","DukaanAgent · "+src.label);
-}
-Object.keys(COUNTRIES).forEach(k=>{
-  const b=document.createElement("button");
-  b.className="ctry"; b.dataset.c=k; b.textContent=COUNTRIES[k].label;
-  b.onclick=()=>loadCountry(k);
-  $("countries").appendChild(b);
-});
-const I={
-  en:{tag:"The WhatsApp agent for the world's smallest shops — built for Dubai's expat-run micro-retail, ready for India and Nepal. Voice note in: ledger, stock alerts, VAT-ready bills, approved reminders and closing report out. No app to learn. No English needed.",online:"online · by Pasal Manager",send:"Send"},
-  hi:{tag:"Duniya ki sabse chhoti dukaanon ke liye WhatsApp agent — Dubai ke expat dukandaaron ke liye bana, India aur Nepal ke liye bhi taiyaar. Voice note bhejo: khata, stock alert, VAT-ready bill, approved reminder aur din ki report milegi.",online:"online · Pasal Manager dwara",send:"Bhejo"},
-  ne:{tag:"Sansarka sabai bhanda sana pasalharuka lagi WhatsApp agent — Dubai ka expat pasaleka lagi baneko, Nepal ra India ka lagi pani taiyaar. Voice note pathaunuhos: khata, stock alert, approved reminder ra dinako report paunuhunchha.",online:"online · Pasal Manager bata",send:"Pathaunuhos"},
-  ar:{tag:"وكيل واتساب لأصغر المتاجر في العالم — مصمم لمتاجر دبي الصغيرة التي يديرها مقيمون، وجاهز للهند ونيبال. أرسل ملاحظة صوتية: دفتر ديون وتنبيهات مخزون وفواتير جاهزة لضريبة القيمة المضافة وتذكيرات معتمدة وتقرير إغلاق.",online:"متصل · من Pasal Manager",send:"إرسال"}};
-let lang="en";
-["en","hi","ne","ar"].forEach(l=>{
-  const b=document.createElement("button");
-  b.className="lang"+(l=="en"?" active":"");
-  b.textContent={en:"English",hi:"हिन्दी",ne:"नेपाली",ar:"العربية"}[l];
-  b.onclick=()=>{lang=l;
-    document.querySelectorAll(".lang").forEach(x=>x.classList.remove("active"));
-    b.classList.add("active");
-    document.querySelectorAll("[data-i]").forEach(el=>{if(I[l][el.dataset.i])el.textContent=I[l][el.dataset.i]});
-    document.body.dir=l=="ar"?"rtl":"ltr";};
-  $("langs").appendChild(b);
-});
+
+const T={
+en:{eyebrow:"Create AI Agents Championship · Societal category",
+ tag:"The WhatsApp agent for the world's smallest shops — built for Dubai's expat-run micro-retail, ready for India and Nepal. Voice note in: ledger, stock alerts, VAT-ready bills, approved reminders and closing report out. No app to learn. No English needed.",
+ badge:"Working prototype · by Pasal Manager",online:"online · by Pasal Manager",send:"Send",
+ guided:"Guided demo",guidedSub:"Run the five steps in order. Each one writes real state to the ledger, stock, approvals and audit log below.",
+ step1n:"Step 1",step2n:"Step 2",step3n:"Step 3",step4n:"Step 4",step5n:"Step 5",
+ step1:"Voice-note credit entry",step2:"Handwritten khata photo",step3:"Supplier bill to stock alert",step4:"Reminder, approval gate",step5:"Daily closing report",
+ judgeNote:"Judge demo: the WhatsApp interface is simulated in the browser and no paid APIs are used. Balances, stock, approvals and the audit log update live. Sample shop data is labelled sample.",
+ ledger:"Credit ledger (udhaar)",stock:"Stock watch",stockSub:"Reorder flags appear before an item runs out, not after.",
+ today:"Today at the shop",sales:"Sales recorded",collected:"Cash collected",outstanding:"Total outstanding",
+ audit:"Audit log",auditSub:"Nothing leaves the shop without the owner's approval. Every action is recorded here.",
+ footer:"DukaanAgent by Pasal Manager (pasalmanagers.com, live). Prototype for the Create AI Agents Championship, Dubai Chamber of Digital Economy. Free-tier demo — no paid APIs used. Version 2026-12-27.3 (full language translation).",
+ ledgerSub:c=>`Sample shop: ${c.shop}. Customers are reminded in their own language.`,
+ greet:c=>`Hello ${c.owner}. I am DukaanAgent, for your shop in ${c.shop.split(", ").slice(-2).join(", ")}.\nSend a voice note or a photo of a bill, in your own language — I will handle the credit ledger, stock, bills and reminders.\nStart with the guided demo, or type: “Add ${c.creditAmt} credit for ${c.creditName}”`,
+ placeholder:c=>`Try: Add ${c.creditAmt} credit for ${c.creditName}`,
+ voice:c=>`“Add ${c.creditAmt} credit for ${c.creditName}, I gave flour and oil.”`,voiceLabel:"Voice note · English",
+ ledgerUpdated:"Ledger updated",
+ voiceReply:(c,cu)=>`Done, ${c.owner}.\n${cu.name} — ${money(c.creditAmt)} credit added (flour + oil).\nNew balance: ${money(cu.bal)}. It has been due for ${cu.days} days — shall I send a reminder? You approve first.`,
+ photo:"Photo",khataCaption:"Handwritten khata page (sample)",khataSample:"SAMPLE HANDWRITTEN PAGE",
+ khataRead:"Khata page read",
+ khataReply:c=>"Page read (simulated OCR, sample data):\n"+c.khata.map(r=>"– "+r[0]+" — "+money(+r[1])).join("\n")+"\nAll three balances matched and updated in the ledger. If anything is wrong, tell me and I will undo it.",
+ bill:c=>country==="uae"?"Supplier bill — Rice 5kg x 20, Oil 1.5L x 12, VAT 5% shown, TRN on bill (sample)":country==="india"?"Supplier bill — Atta 10kg x 20, Oil 1L x 12, GST shown (sample)":"Supplier bill — Chamal 25kg x 10, Tel 1L x 12 (sample)",
+ stockUpdated:"Stock updated",
+ billReply:(c,item,days)=>(country==="uae"?"VAT-ready bill read: 5% VAT line and supplier TRN captured for your VAT file. Stock updated.":country==="india"?"GST bill read and filed. Stock updated.":"Bill read and filed. Stock updated.")+`\nNote: ${item} runs out in about ${days} days — shall I draft a reorder for the supplier? It is sent only after your approval.`,
+ approvalNeeded:"Approval needed",
+ collections:(cu)=>`Collections: ${cu.name} owes ${money(cu.bal)}, due for ${cu.days} days.\n\nReminder draft (in the customer's language, ${cu.lang}):\n“${C.reminderDraft(cu)}”\n\nShall I send it? Nothing is sent without your approval.`,
+ approve:"Approve and send",notNow:"Not now",sentLabel:"Sent with approval",
+ sentReply:cu=>`Reminder sent to ${cu.name} (${cu.lang}).\nEntry added to the audit log.`,
+ notSentLabel:"Not sent",notSentReply:"Understood, not sent. I will ask again tomorrow.",
+ closingLabel:"Daily closing report",
+ closing:(c,out,oldest)=>`Today's closing report, ${c.owner} (${c.shop}):\n– Sales: ${money(state.sales)}\n– Cash collected: ${money(state.collected)}\n– Total credit outstanding: ${money(out)}\n– Oldest due: ${oldest.name} (${oldest.days} days)\n– Reorder: ${state.stock[1].item} (runs out in ${state.stock[1].days} days)`+(country==="uae"?"\n– VAT file: today's bills saved VAT-ready":"")+"\nTomorrow morning I will send the collections list. Good night.",
+ entryReply:cu=>`Done: ${cu.name} balance is now ${money(cu.bal)}.`,
+ help:c=>`Understood. You can say:\n– “Add ${c.creditAmt} credit for ${c.creditName}”\n– “Send a reminder”\n– “Send today's closing report”\nOr tap the guided demo above.`,
+ listening:"Listening",listeningReply:c=>`Listening. Say: “Add ${c.creditAmt} credit for ${c.creditName}”`,
+ voiceUnavailable:"Voice input is not available in this browser — Step 1 of the guided demo shows the voice-note flow.",
+ daysDue:d=>`${d} days due`,settled:"settled",left:q=>`${q} left`,finishes:d=>`finishes in about ${d} days`,reorder:"REORDER",ok:"OK",
+ auditLoaded:c=>`Demo shop loaded: ${c.shop} (sample data, ${c.cur})`,
+ auditEntry:cu=>`Ledger entry: ${cu.name}, balance ${money(cu.bal)}`,
+ auditKhata:"Khata photo read (simulated OCR): balances verified",
+ auditBill:"Supplier bill processed: stock updated, reorder draft prepared (not sent)",
+ auditApproved:cu=>`Owner APPROVED reminder to ${cu.name} (${money(cu.bal)}, ${cu.lang}) — sent`,
+ auditDeclined:cu=>`Owner DECLINED reminder to ${cu.name} — nothing sent`,
+ auditClosing:"Daily closing report generated"},
+hi:{eyebrow:"क्रिएट AI एजेंट्स चैंपियनशिप · सोसाइटल श्रेणी",
+ tag:"दुनिया की सबसे छोटी दुकानों के लिए WhatsApp एजेंट — दुबई के प्रवासी दुकानदारों के लिए बना, भारत और नेपाल के लिए भी तैयार। वॉइस नोट भेजिए: खाता, स्टॉक अलर्ट, VAT-तैयार बिल, स्वीकृत रिमाइंडर और दिन की रिपोर्ट मिलेगी। कोई ऐप सीखना नहीं। अंग्रेज़ी ज़रूरी नहीं।",
+ badge:"वर्किंग प्रोटोटाइप · Pasal Manager द्वारा",online:"ऑनलाइन · Pasal Manager द्वारा",send:"भेजें",
+ guided:"गाइडेड डेमो",guidedSub:"पाँचों चरण क्रम से चलाइए। हर चरण नीचे खाते, स्टॉक, स्वीकृति और ऑडिट लॉग में असली बदलाव करता है।",
+ step1n:"चरण 1",step2n:"चरण 2",step3n:"चरण 3",step4n:"चरण 4",step5n:"चरण 5",
+ step1:"वॉइस-नोट उधार एंट्री",step2:"हाथ के लिखे खाते की फोटो",step3:"सप्लायर बिल से स्टॉक अलर्ट",step4:"रिमाइंडर, स्वीकृति गेट",step5:"दिन की क्लोज़िंग रिपोर्ट",
+ judgeNote:"जज डेमो: WhatsApp इंटरफ़ेस ब्राउज़र में सिम्युलेट किया गया है और कोई पेड API इस्तेमाल नहीं हुई। बैलेंस, स्टॉक, स्वीकृति और ऑडिट लॉग लाइव अपडेट होते हैं। सैंपल दुकान डेटा पर सैंपल लिखा है।",
+ ledger:"उधार खाता",stock:"स्टॉक निगरानी",stockSub:"रिऑर्डर का संकेत सामान खत्म होने से पहले आता है, बाद में नहीं।",
+ today:"आज दुकान पर",sales:"दर्ज बिक्री",collected:"नकद वसूली",outstanding:"कुल बकाया उधार",
+ audit:"ऑडिट लॉग",auditSub:"मालिक की स्वीकृति के बिना दुकान से कुछ नहीं जाता। हर कार्रवाई यहाँ दर्ज होती है।",
+ footer:"DukaanAgent, Pasal Manager द्वारा (pasalmanagers.com, लाइव)। क्रिएट AI एजेंट्स चैंपियनशिप, दुबई चैंबर ऑफ़ डिजिटल इकॉनमी के लिए प्रोटोटाइप। फ्री-टियर डेमो — कोई पेड API नहीं। संस्करण 2026-12-27.3 (पूर्ण भाषा अनुवाद)।",
+ ledgerSub:c=>`सैंपल दुकान: ${c.shop}। ग्राहकों को उनकी अपनी भाषा में रिमाइंडर जाता है।`,
+ greet:c=>`नमस्ते ${c.owner} जी। मैं DukaanAgent हूँ, आपकी दुकान के लिए।\nवॉइस नोट या बिल की फोटो भेजिए, अपनी भाषा में — खाता, स्टॉक, बिल और रिमाइंडर मैं संभालूँगा।\nगाइडेड डेमो से शुरू कीजिए, या लिखिए: “${c.creditName} को ${c.creditAmt} का उधार लिख दो”`,
+ placeholder:c=>`आजमाइए: ${c.creditName} को ${c.creditAmt} का उधार लिख दो`,
+ voice:c=>`“${c.creditName} को ${c.creditAmt} का उधार लिख दो, आटा और तेल दिया है।”`,voiceLabel:"वॉइस नोट · हिन्दी",
+ ledgerUpdated:"खाता अपडेट हुआ",
+ voiceReply:(c,cu)=>`लिख दिया, ${c.owner} जी।\n${cu.name} — ${money(c.creditAmt)} उधार जुड़ा (आटा + तेल)।\nनया बैलेंस: ${money(cu.bal)}। ${cu.days} दिन से बकाया भी है — रिमाइंडर भेजूँ? पहले आप स्वीकृति देंगे।`,
+ photo:"फोटो",khataCaption:"हाथ के लिखे खाते का पन्ना (सैंपल)",khataSample:"सैंपल हाथ का लिखा पन्ना",
+ khataRead:"खाते का पन्ना पढ़ा",
+ khataReply:c=>"पन्ना पढ़ लिया (सिम्युलेटेड OCR, सैंपल डेटा):\n"+c.khata.map(r=>"– "+r[0]+" — "+money(+r[1])).join("\n")+"\nतीनों बैलेंस खाते में मिलान करके अपडेट कर दिए। गलती हो तो बोलिए, वापस कर दूँगा।",
+ bill:c=>country==="uae"?"सप्लायर बिल — चावल 5kg x 20, तेल 1.5L x 12, VAT 5% दिखा है, बिल पर TRN है (सैंपल)":country==="india"?"सप्लायर बिल — आटा 10kg x 20, तेल 1L x 12, GST दिखा है (सैंपल)":"सप्लायर बिल — चावल 25kg x 10, तेल 1L x 12 (सैंपल)",
+ stockUpdated:"स्टॉक अपडेट हुआ",
+ billReply:(c,item,days)=>(country==="uae"?"VAT-तैयार बिल पढ़ा: 5% VAT लाइन और सप्लायर TRN आपकी VAT फाइल के लिए दर्ज। स्टॉक अपडेट हुआ।":country==="india"?"GST बिल पढ़कर फाइल किया। स्टॉक अपडेट हुआ।":"बिल पढ़कर फाइल किया। स्टॉक अपडेट हुआ।")+`\nध्यान दें: ${item} लगभग ${days} दिन में खत्म होगा — सप्लायर के लिए रिऑर्डर ड्राफ्ट बनाऊँ? भेजना आपकी स्वीकृति पर ही होगा।`,
+ approvalNeeded:"स्वीकृति चाहिए",
+ collections:cu=>`वसूली: ${cu.name} का ${money(cu.bal)} बकाया है, ${cu.days} दिन हो गए।\n\nरिमाइंडर ड्राफ्ट (ग्राहक की भाषा में, ${cu.lang}):\n“${C.reminderDraft(cu)}”\n\nभेजूँ? आपकी स्वीकृति के बिना कुछ नहीं भेजा जाता।`,
+ approve:"स्वीकृति दें और भेजें",notNow:"अभी नहीं",sentLabel:"स्वीकृति से भेजा",
+ sentReply:cu=>`रिमाइंडर ${cu.name} को भेज दिया (${cu.lang})।\nऑडिट लॉग में एंट्री हो गई।`,
+ notSentLabel:"नहीं भेजा",notSentReply:"ठीक है, नहीं भेजा। कल फिर पूछूँगा।",
+ closingLabel:"दिन की क्लोज़िंग रिपोर्ट",
+ closing:(c,out,oldest)=>`आज का हिसाब, ${c.owner} जी (${c.shop}):\n– बिक्री: ${money(state.sales)}\n– नकद वसूली: ${money(state.collected)}\n– कुल बकाया उधार: ${money(out)}\n– सबसे पुराना: ${oldest.name} (${oldest.days} दिन)\n– रिऑर्डर: ${state.stock[1].item} (${state.stock[1].days} दिन में खत्म)`+(country==="uae"?"\n– VAT फाइल: आज के बिल VAT-तैयार सेव हो गए":"")+"\nकल सुबह वसूली सूची भेजूँगा। शुभ रात्रि।",
+ entryReply:cu=>`लिख दिया: ${cu.name} का बैलेंस अब ${money(cu.bal)} है।`,
+ help:c=>`समझ गया। आप ऐसे बोल सकते हैं:\n– “${c.creditName} को ${c.creditAmt} का उधार लिख दो”\n– “रिमाइंडर भेजो”\n– “आज का हिसाब भेजो”\nया ऊपर गाइडेड डेमो दबाइए।`,
+ listening:"सुन रहा हूँ",listeningReply:c=>`सुन रहा हूँ। बोलिए: “${c.creditName} को ${c.creditAmt} का उधार लिख दो”`,
+ voiceUnavailable:"इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है — गाइडेड डेमो का पहला चरण वॉइस-नोट फ्लो दिखाता है।",
+ daysDue:d=>`${d} दिन बकाया`,settled:"चुकता",left:q=>`${q} बचे`,finishes:d=>`लगभग ${d} दिन में खत्म`,reorder:"रिऑर्डर",ok:"ठीक",
+ auditLoaded:c=>`डेमो दुकान लोड हुई: ${c.shop} (सैंपल डेटा, ${c.cur})`,
+ auditEntry:cu=>`खाता एंट्री: ${cu.name}, बैलेंस ${money(cu.bal)}`,
+ auditKhata:"खाते की फोटो पढ़ी (सिम्युलेटेड OCR): बैलेंस सत्यापित",
+ auditBill:"सप्लायर बिल प्रोसेस हुआ: स्टॉक अपडेट, रिऑर्डर ड्राफ्ट तैयार (भेजा नहीं)",
+ auditApproved:cu=>`मालिक ने ${cu.name} को रिमाइंडर स्वीकृत किया (${money(cu.bal)}, ${cu.lang}) — भेजा गया`,
+ auditDeclined:cu=>`मालिक ने ${cu.name} का रिमाइंडर अस्वीकार किया — कुछ नहीं भेजा`,
+ auditClosing:"दिन की क्लोज़िंग रिपोर्ट बनी"},
+ne:{eyebrow:"क्रिएट AI एजेन्ट्स च्याम्पियनशिप · सोसाइटल श्रेणी",
+ tag:"संसारका सबैभन्दा साना पसलहरूका लागि WhatsApp एजेन्ट — दुबईका प्रवासी पसलेहरूका लागि बनेको, नेपाल र भारतका लागि पनि तयार। भ्वाइस नोट पठाउनुहोस्: खाता, स्टक अलर्ट, VAT-तयार बिल, स्वीकृत रिमाइन्डर र दिनको रिपोर्ट पाउनुहुन्छ। कुनै एप सिक्नु पर्दैन। अंग्रेजी चाहिँदैन।",
+ badge:"वर्किङ प्रोटोटाइप · Pasal Manager द्वारा",online:"अनलाइन · Pasal Manager द्वारा",send:"पठाउनुहोस्",
+ guided:"गाइडेड डेमो",guidedSub:"पाँच चरण क्रमैसँग चलाउनुहोस्। हरेक चरणले तल खाता, स्टक, स्वीकृति र अडिट लगमा वास्तविक परिवर्तन गर्छ।",
+ step1n:"चरण १",step2n:"चरण २",step3n:"चरण ३",step4n:"चरण ४",step5n:"चरण ५",
+ step1:"भ्वाइस-नोट उधारो इन्ट्री",step2:"हातले लेखेको खाताको फोटो",step3:"सप्लायर बिलबाट स्टक अलर्ट",step4:"रिमाइन्डर, स्वीकृति गेट",step5:"दिनको क्लोजिङ रिपोर्ट",
+ judgeNote:"जज डेमो: WhatsApp इन्टरफेस ब्राउजरमा सिमुलेट गरिएको छ र कुनै पेड API प्रयोग भएको छैन। ब्यालेन्स, स्टक, स्वीकृति र अडिट लग लाइभ अपडेट हुन्छन्। नमुना पसल डेटामा नमुना लेखिएको छ।",
+ ledger:"उधारो खाता",stock:"स्टक निगरानी",stockSub:"रिअर्डरको संकेत सामान सकिनुअघि आउँछ, पछि होइन।",
+ today:"आज पसलमा",sales:"दर्ता बिक्री",collected:"नगद असुली",outstanding:"कुल बाँकी उधारो",
+ audit:"अडिट लग",auditSub:"मालिकको स्वीकृतिबिना पसलबाट केही जाँदैन। हरेक कार्य यहाँ दर्ता हुन्छ।",
+ footer:"DukaanAgent, Pasal Manager द्वारा (pasalmanagers.com, लाइभ)। क्रिएट AI एजेन्ट्स च्याम्पियनशिप, दुबई चेम्बर अफ डिजिटल इकोनोमीका लागि प्रोटोटाइप। फ्रि-टियर डेमो — कुनै पेड API छैन। संस्करण 2026-12-27.3 (पूर्ण भाषा अनुवाद)।",
+ ledgerSub:c=>`नमुना पसल: ${c.shop}। ग्राहकहरूलाई उनीहरूकै भाषामा रिमाइन्डर जान्छ।`,
+ greet:c=>`नमस्कार ${c.owner} जी। म DukaanAgent हुँ, तपाईंको पसलका लागि।\nभ्वाइस नोट वा बिलको फोटो पठाउनुहोस्, आफ्नै भाषामा — खाता, स्टक, बिल र रिमाइन्डर म सम्हाल्छु।\nगाइडेड डेमोबाट सुरु गर्नुहोस्, वा लेख्नुहोस्: “${c.creditName} लाई ${c.creditAmt} को उधारो लेखिदिनुहोस्”`,
+ placeholder:c=>`प्रयास गर्नुहोस्: ${c.creditName} लाई ${c.creditAmt} को उधारो लेखिदिनुहोस्`,
+ voice:c=>`“${c.creditName} लाई ${c.creditAmt} को उधारो लेखिदिनुहोस्, चामल र तेल दिएको छ।”`,voiceLabel:"भ्वाइस नोट · नेपाली",
+ ledgerUpdated:"खाता अपडेट भयो",
+ voiceReply:(c,cu)=>`लेखिदिएँ, ${c.owner} जी।\n${cu.name} — ${money(c.creditAmt)} उधारो थपियो (चामल + तेल)।\nनयाँ ब्यालेन्स: ${money(cu.bal)}। ${cu.days} दिनदेखि बाँकी पनि छ — रिमाइन्डर पठाऊँ? पहिले तपाईंले स्वीकृति दिनुहुन्छ।`,
+ photo:"फोटो",khataCaption:"हातले लेखेको खाताको पाना (नमुना)",khataSample:"नमुना हातले लेखेको पाना",
+ khataRead:"खाताको पाना पढियो",
+ khataReply:c=>"पाना पढेँ (सिमुलेटेड OCR, नमुना डेटा):\n"+c.khata.map(r=>"– "+r[0]+" — "+money(+r[1])).join("\n")+"\nतीनवटै ब्यालेन्स खातामा मिलान गरेर अपडेट गरेँ। गल्ती भए भन्नुहोस्, फिर्ता गरिदिन्छु।",
+ bill:c=>country==="uae"?"सप्लायर बिल — चामल 5kg x 20, तेल 1.5L x 12, VAT 5% देखिएको छ, बिलमा TRN छ (नमुना)":country==="india"?"सप्लायर बिल — पिठो 10kg x 20, तेल 1L x 12, GST देखिएको छ (नमुना)":"सप्लायर बिल — चामल 25kg x 10, तेल 1L x 12 (नमुना)",
+ stockUpdated:"स्टक अपडेट भयो",
+ billReply:(c,item,days)=>(country==="uae"?"VAT-तयार बिल पढेँ: 5% VAT लाइन र सप्लायर TRN तपाईंको VAT फाइलका लागि दर्ता। स्टक अपडेट भयो।":country==="india"?"GST बिल पढेर फाइल गरेँ। स्टक अपडेट भयो।":"बिल पढेर फाइल गरेँ। स्टक अपडेट भयो।")+`\nध्यान दिनुहोस्: ${item} करिब ${days} दिनमा सकिन्छ — सप्लायरका लागि रिअर्डर ड्राफ्ट बनाऊँ? पठाउने तपाईंको स्वीकृतिपछि मात्र हुन्छ।`,
+ approvalNeeded:"स्वीकृति चाहिन्छ",
+ collections:cu=>`असुली: ${cu.name} को ${money(cu.bal)} बाँकी छ, ${cu.days} दिन भयो।\n\nरिमाइन्डर ड्राफ्ट (ग्राहकको भाषामा, ${cu.lang}):\n“${C.reminderDraft(cu)}”\n\nपठाऊँ? तपाईंको स्वीकृतिबिना केही पठाइँदैन।`,
+ approve:"स्वीकृति दिनुहोस् र पठाउनुहोस्",notNow:"अहिले होइन",sentLabel:"स्वीकृतिसहित पठाइयो",
+ sentReply:cu=>`रिमाइन्डर ${cu.name} लाई पठाएँ (${cu.lang})।\nअडिट लगमा इन्ट्री भयो।`,
+ notSentLabel:"पठाइएन",notSentReply:"ठीक छ, पठाइनँ। भोलि फेरि सोध्छु।",
+ closingLabel:"दिनको क्लोजिङ रिपोर्ट",
+ closing:(c,out,oldest)=>`आजको हिसाब, ${c.owner} जी (${c.shop}):\n– बिक्री: ${money(state.sales)}\n– नगद असुली: ${money(state.collected)}\n– कुल बाँकी उधारो: ${money(out)}\n– सबैभन्दा पुरानो: ${oldest.name} (${oldest.days} दिन)\n– रिअर्डर: ${state.stock[1].item} (${state.stock[1].days} दिनमा सकिन्छ)`+(country==="uae"?"\n– VAT फाइल: आजका बिल VAT-तयार सेभ भए":"")+"\nभोलि बिहान असुली सूची पठाउँछु। शुभ रात्रि।",
+ entryReply:cu=>`लेखिदिएँ: ${cu.name} को ब्यालेन्स अब ${money(cu.bal)} छ।`,
+ help:c=>`बुझेँ। तपाईं यसरी भन्न सक्नुहुन्छ:\n– “${c.creditName} लाई ${c.creditAmt} को उधारो लेखिदिनुहोस्”\n– “रिमाइन्डर पठाउनुहोस्”\n– “आजको हिसाब पठाउनुहोस्”\nवा माथि गाइडेड डेमो थिच्नुहोस्।`,
+ listening:"सुनिरहेको छु",listeningReply:c=>`सुनिरहेको छु। भन्नुहोस्: “${c.creditName} लाई ${c.creditAmt} को उधारो लेखिदिनुहोस्”`,
+ voiceUnavailable:"यो ब्राउजरमा भ्वाइस इनपुट उपलब्ध छैन — गाइडेड डेमोको पहिलो चरणले भ्वाइस-नोट फ्लो देखाउँछ।",
+ daysDue:d=>`${d} दिन बाँकी`,settled:"चुक्ता",left:q=>`${q} बाँकी`,finishes:d=>`करिब ${d} दिनमा सकिन्छ`,reorder:"रिअर्डर",ok:"ठीक",
+ auditLoaded:c=>`डेमो पसल लोड भयो: ${c.shop} (नमुना डेटा, ${c.cur})`,
+ auditEntry:cu=>`खाता इन्ट्री: ${cu.name}, ब्यालेन्स ${money(cu.bal)}`,
+ auditKhata:"खाताको फोटो पढियो (सिमुलेटेड OCR): ब्यालेन्स प्रमाणित",
+ auditBill:"सप्लायर बिल प्रोसेस भयो: स्टक अपडेट, रिअर्डर ड्राफ्ट तयार (पठाइएन)",
+ auditApproved:cu=>`मालिकले ${cu.name} लाई रिमाइन्डर स्वीकृत गर्नुभयो (${money(cu.bal)}, ${cu.lang}) — पठाइयो`,
+ auditDeclined:cu=>`मालिकले ${cu.name} को रिमाइन्डर अस्वीकार गर्नुभयो — केही पठाइएन`,
+ auditClosing:"दिनको क्लोजिङ रिपोर्ट बन्यो"},
+ar:{eyebrow:"بطولة إنشاء وكلاء الذكاء الاصطناعي · فئة المجتمع",
+ tag:"وكيل واتساب لأصغر المتاجر في العالم — مصمم لمتاجر دبي الصغيرة التي يديرها مقيمون، وجاهز للهند ونيبال. أرسل ملاحظة صوتية: دفتر ديون وتنبيهات مخزون وفواتير جاهزة لضريبة القيمة المضافة وتذكيرات معتمدة وتقرير إغلاق. لا تطبيق لتتعلمه. لا حاجة للإنجليزية.",
+ badge:"نموذج أولي عامل · من Pasal Manager",online:"متصل · من Pasal Manager",send:"إرسال",
+ guided:"عرض توضيحي موجّه",guidedSub:"شغّل الخطوات الخمس بالترتيب. كل خطوة تكتب حالة حقيقية في دفتر الديون والمخزون والاعتمادات وسجل التدقيق أدناه.",
+ step1n:"الخطوة 1",step2n:"الخطوة 2",step3n:"الخطوة 3",step4n:"الخطوة 4",step5n:"الخطوة 5",
+ step1:"قيد دين بملاحظة صوتية",step2:"صورة دفتر مكتوب بخط اليد",step3:"فاتورة مورد إلى تنبيه مخزون",step4:"تذكير، بوابة اعتماد",step5:"تقرير الإغلاق اليومي",
+ judgeNote:"عرض الحكّام: واجهة واتساب محاكاة في المتصفح ولا تُستخدم واجهات مدفوعة. الأرصدة والمخزون والاعتمادات وسجل التدقيق تُحدّث مباشرة. بيانات المتجر التجريبية موسومة بأنها عيّنة.",
+ ledger:"دفتر الديون",stock:"مراقبة المخزون",stockSub:"تظهر علامات إعادة الطلب قبل نفاد الصنف، لا بعده.",
+ today:"اليوم في المتجر",sales:"المبيعات المسجلة",collected:"النقد المحصّل",outstanding:"إجمالي المستحق",
+ audit:"سجل التدقيق",auditSub:"لا شيء يغادر المتجر دون اعتماد المالك. كل إجراء مسجل هنا.",
+ footer:"DukaanAgent من Pasal Manager ‏(pasalmanagers.com، مباشر). نموذج أولي لبطولة إنشاء وكلاء الذكاء الاصطناعي، غرفة دبي للاقتصاد الرقمي. عرض مجاني — لا واجهات مدفوعة. الإصدار 2026-12-27.3 (ترجمة لغة كاملة).",
+ ledgerSub:c=>`متجر تجريبي: ${c.shop}. يتم تذكير العملاء بلغتهم الخاصة.`,
+ greet:c=>`مرحباً ${c.owner}. أنا DukaanAgent، لمتجرك.\nأرسل ملاحظة صوتية أو صورة فاتورة، بلغتك الخاصة — سأتولى دفتر الديون والمخزون والفواتير والتذكيرات.\nابدأ بالعرض التوضيحي الموجّه، أو اكتب: «أضف ${c.creditAmt} ديناً لـ ${c.creditName}»`,
+ placeholder:c=>`جرّب: أضف ${c.creditAmt} ديناً لـ ${c.creditName}`,
+ voice:c=>`«أضف ${c.creditAmt} ديناً لـ ${c.creditName}، أعطيته دقيقاً وزيتاً.»`,voiceLabel:"ملاحظة صوتية · العربية",
+ ledgerUpdated:"تم تحديث الدفتر",
+ voiceReply:(c,cu)=>`تم، ${c.owner}.\n${cu.name} — أُضيف دين ${money(c.creditAmt)} (دقيق + زيت).\nالرصيد الجديد: ${money(cu.bal)}. مستحق منذ ${cu.days} أيام — هل أرسل تذكيراً؟ أنت تعتمد أولاً.`,
+ photo:"صورة",khataCaption:"صفحة دفتر مكتوبة بخط اليد (عيّنة)",khataSample:"صفحة عيّنة مكتوبة بخط اليد",
+ khataRead:"تمت قراءة صفحة الدفتر",
+ khataReply:c=>"تمت قراءة الصفحة (OCR محاكى، بيانات عيّنة):\n"+c.khata.map(r=>"– "+r[0]+" — "+money(+r[1])).join("\n")+"\nتمت مطابقة الأرصدة الثلاثة وتحديثها في الدفتر. إذا كان هناك خطأ أخبرني وسأتراجع عنه.",
+ bill:c=>country==="uae"?"فاتورة مورد — أرز 5kg × 20، زيت 1.5L × 12، ضريبة 5% ظاهرة، رقم TRN على الفاتورة (عيّنة)":country==="india"?"فاتورة مورد — دقيق 10kg × 20، زيت 1L × 12، GST ظاهر (عيّنة)":"فاتورة مورد — أرز 25kg × 10، زيت 1L × 12 (عيّنة)",
+ stockUpdated:"تم تحديث المخزون",
+ billReply:(c,item,days)=>(country==="uae"?"قُرئت فاتورة جاهزة للضريبة: سطر ضريبة 5% ورقم TRN للمورد سُجّلا لملف الضريبة. تم تحديث المخزون.":country==="india"?"قُرئت فاتورة GST وحُفظت. تم تحديث المخزون.":"قُرئت الفاتورة وحُفظت. تم تحديث المخزون.")+`\nملاحظة: ${item} ينفد خلال ${days} أيام تقريباً — هل أجهّز مسودة إعادة طلب للمورد؟ لا تُرسل إلا بعد اعتمادك.`,
+ approvalNeeded:"يلزم الاعتماد",
+ collections:cu=>`التحصيل: ${cu.name} مدين بـ ${money(cu.bal)}، منذ ${cu.days} أيام.\n\nمسودة التذكير (بلغة العميل، ${cu.lang}):\n«${C.reminderDraft(cu)}»\n\nهل أرسلها؟ لا شيء يُرسل دون اعتمادك.`,
+ approve:"اعتماد وإرسال",notNow:"ليس الآن",sentLabel:"أُرسل باعتماد",
+ sentReply:cu=>`أُرسل التذكير إلى ${cu.name} (${cu.lang}).\nأُضيف قيد إلى سجل التدقيق.`,
+ notSentLabel:"لم يُرسل",notSentReply:"مفهوم، لم يُرسل. سأسأل مجدداً غداً.",
+ closingLabel:"تقرير الإغلاق اليومي",
+ closing:(c,out,oldest)=>`تقرير إغلاق اليوم، ${c.owner} (${c.shop}):\n– المبيعات: ${money(state.sales)}\n– النقد المحصّل: ${money(state.collected)}\n– إجمالي الديون المستحقة: ${money(out)}\n– الأقدم: ${oldest.name} (${oldest.days} أيام)\n– إعادة طلب: ${state.stock[1].item} (ينفد خلال ${state.stock[1].days} أيام)`+(country==="uae"?"\n– ملف الضريبة: فواتير اليوم محفوظة جاهزة للضريبة":"")+"\nغداً صباحاً سأرسل قائمة التحصيل. تصبح على خير.",
+ entryReply:cu=>`تم: رصيد ${cu.name} الآن ${money(cu.bal)}.`,
+ help:c=>`مفهوم. يمكنك أن تقول:\n– «أضف ${c.creditAmt} ديناً لـ ${c.creditName}»\n– «أرسل تذكيراً»\n– «أرسل تقرير إغلاق اليوم»\nأو اضغط العرض التوضيحي أعلاه.`,
+ listening:"أستمع",listeningReply:c=>`أستمع. قل: «أضف ${c.creditAmt} ديناً لـ ${c.creditName}»`,
+ voiceUnavailable:"الإدخال الصوتي غير متاح في هذا المتصفح — الخطوة الأولى من العرض التوضيحي تُظهر تدفق الملاحظة الصوتية.",
+ daysDue:d=>`مستحق منذ ${d} أيام`,settled:"مسدد",left:q=>`تبقّى ${q}`,finishes:d=>`ينفد خلال ${d} أيام تقريباً`,reorder:"إعادة طلب",ok:"جيد",
+ auditLoaded:c=>`تم تحميل متجر العرض: ${c.shop} (بيانات عيّنة، ${c.cur})`,
+ auditEntry:cu=>`قيد دفتر: ${cu.name}، الرصيد ${money(cu.bal)}`,
+ auditKhata:"قُرئت صورة الدفتر (OCR محاكى): تم التحقق من الأرصدة",
+ auditBill:"عُولجت فاتورة المورد: حُدّث المخزون، جُهّزت مسودة إعادة طلب (لم تُرسل)",
+ auditApproved:cu=>`اعتمد المالك التذكير إلى ${cu.name} (${money(cu.bal)}، ${cu.lang}) — أُرسل`,
+ auditDeclined:cu=>`رفض المالك التذكير إلى ${cu.name} — لم يُرسل شيء`,
+ auditClosing:"أُنشئ تقرير الإغلاق اليومي"}
+};
+const t=()=>T[lang];
 const money=n=>C.cur==="₹"?"₹"+n:C.cur+" "+n;
 function time(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
 function msg(text,who="agent",label){
@@ -315,89 +427,124 @@ function msg(text,who="agent",label){
   d.innerHTML=(label?`<span class="lbl">${label}</span>`:"")+text.replace(/\n/g,"<br>")+`<small>${time()}</small>`;
   $("chat").appendChild(d);$("chat").scrollTop=1e6;return d;
 }
-function audit(t){state.log.unshift(time()+" · "+t);$("log").innerHTML=state.log.map(x=>`<div>${x}</div>`).join("")}
+function audit(x){state.log.unshift(time()+" · "+x);$("log").innerHTML=state.log.map(y=>`<div>${y}</div>`).join("")}
 function render(){
   $("ledger").innerHTML=state.customers.map(c=>
-    `<div class="row"><div><b>${c.name}</b><div class="muted">${c.lang}${c.days?` · ${c.days} days due`:" · settled"}</div></div><div class="amt ${c.bal?"due":"ok"}">${money(c.bal)}</div></div>`).join("");
+    `<div class="row"><div><b>${c.name}</b><div class="muted">${c.lang}${c.days?` · ${t().daysDue(c.days)}`:` · ${t().settled}`}</div></div><div class="amt ${c.bal?"due":"ok"}">${money(c.bal)}</div></div>`).join("");
   $("stock").innerHTML=state.stock.map(s=>
-    `<div class="row"><div><b>${s.item}</b><div class="muted">${s.qty} left · finishes in about ${s.days} days</div><div class="progress ${s.days<=3?"low":""}"><i style="width:${Math.min(100,s.days*9)}%"></i></div></div><span class="pill ${s.days<=3?"reorder":"fine"}">${s.days<=3?"REORDER":"OK"}</span></div>`).join("");
+    `<div class="row"><div><b>${s.item}</b><div class="muted">${t().left(s.qty)} · ${t().finishes(s.days)}</div><div class="progress ${s.days<=3?"low":""}"><i style="width:${Math.min(100,s.days*9)}%"></i></div></div><span class="pill ${s.days<=3?"reorder":"fine"}">${s.days<=3?t().reorder:t().ok}</span></div>`).join("");
   $("kSales").textContent=money(state.sales);
   $("kCollect").textContent=money(state.collected);
   $("kOut").textContent=money(state.customers.reduce((a,c)=>a+c.bal,0));
 }
+function applyLang(){
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t()[el.dataset.i];if(typeof v==="string")el.textContent=v});
+  document.body.dir=lang==="ar"?"rtl":"ltr";
+  document.documentElement.lang=lang==="hi"?"hi":lang==="ne"?"ne":lang==="ar"?"ar":"en";
+  document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.l===lang));
+  if(C){$("ledgerSub").textContent=t().ledgerSub(C);$("inp").placeholder=t().placeholder(C);render()}
+}
+function resetChat(){
+  $("chat").innerHTML="";
+  msg(t().greet(C),"agent","DukaanAgent · "+C.label);
+}
+function loadCountry(k){
+  country=k;C=COUNTRIES[k];
+  state={sales:C.sales,collected:C.collected,
+    customers:JSON.parse(JSON.stringify(C.customers)),
+    stock:JSON.parse(JSON.stringify(C.stock)),log:[]};
+  document.querySelectorAll(".ctry").forEach(b=>b.classList.toggle("active",b.dataset.c===k));
+  applyLang();resetChat();
+  audit(t().auditLoaded(C));
+}
+Object.keys(COUNTRIES).forEach(k=>{
+  const b=document.createElement("button");
+  b.className="ctry";b.dataset.c=k;b.textContent=COUNTRIES[k].label;
+  b.onclick=()=>loadCountry(k);
+  $("countries").appendChild(b);
+});
+["en","hi","ne","ar"].forEach(l=>{
+  const b=document.createElement("button");
+  b.className="lang";b.dataset.l=l;
+  b.textContent={en:"English",hi:"हिन्दी",ne:"नेपाली",ar:"العربية"}[l];
+  b.onclick=()=>{lang=l;applyLang();resetChat()};
+  $("langs").appendChild(b);
+});
 function addCredit(name,amt){
   let c=state.customers.find(x=>x.name.toLowerCase().includes(name.toLowerCase()));
   if(!c){c={name,bal:0,days:0,lang:"Hindi"};state.customers.push(c)}
   c.bal+=amt;state.sales+=amt;render();
-  audit(`Ledger entry: ${c.name} +${money(amt)}, balance ${money(c.bal)}`);
+  audit(t().auditEntry(c));
   return c;
 }
 function demoVoice(){
-  msg(C.voice,"me",C.voiceLang);
+  msg(t().voice(C),"me",t().voiceLabel);
   setTimeout(()=>{const c=addCredit(C.creditName,C.creditAmt);
-    msg(`Likh diya, ${C.owner}.\n${c.name} — ${money(C.creditAmt)} udhaar (${C.items}).\nNaya balance: ${money(c.bal)}. ${c.days} din se purana bhi hai — reminder bhejun? Pehle aap approve karenge.`,"agent","Ledger updated")},600);
+    msg(t().voiceReply(C,c),"agent",t().ledgerUpdated)},600);
 }
 function demoKhata(){
-  msg("Handwritten khata page (sample)","me","Photo");
+  msg(t().khataCaption,"me",t().photo);
   const d=document.createElement("div");d.className="card-in";
-  d.innerHTML=`<div class="khata">${C.khata.map(r=>r[0]+" — "+r[1]).join("<br>")}<br><small>SAMPLE HANDWRITTEN PAGE · ${C.cur}</small></div>`;
+  d.innerHTML=`<div class="khata">${C.khata.map(r=>r[0]+" — "+r[1]).join("<br>")}<br><small>${t().khataSample} · ${C.cur}</small></div>`;
   $("chat").appendChild(d);$("chat").scrollTop=1e6;
-  setTimeout(()=>{
-    msg("Page padh liya (simulated OCR, sample data):\n"+C.khata.map(r=>"– "+r[0]+" — "+money(+r[1])).join("\n")+"\nTeeno balances ledger me match/update kar diye. Galti ho to boliye, undo kar dunga.","agent","Khata page read");
-    audit("Khata photo read (simulated OCR): balances verified")},700);
+  setTimeout(()=>{msg(t().khataReply(C),"agent",t().khataRead);audit(t().auditKhata)},700);
 }
 function demoStock(){
-  msg(C.bill,"me","Photo");
+  msg(t().bill(C),"me",t().photo);
   setTimeout(()=>{
     state.stock[0].qty+=20;state.stock[0].days=8;
     state.stock[2].qty+=12;state.stock[2].days=7;render();
-    msg(C.billNote+"\nDhyaan dein: "+state.stock[1].item+" "+state.stock[1].days+" din me khatm hoga — supplier ko reorder draft bana dun? Bhejna aapke approve karne par hi hoga.","agent","Stock updated");
-    audit("Supplier bill processed"+(country==="uae"?" (VAT 5% + TRN captured)":"")+": stock updated, reorder draft prepared (not sent)")},700);
+    msg(t().billReply(C,state.stock[1].item,state.stock[1].days),"agent",t().stockUpdated);
+    audit(t().auditBill)},700);
 }
 function demoReminder(){
   const c=state.customers[C.reminderIdx];
-  msg(`Collections: ${c.name} ka ${money(c.bal)} baki hai, ${c.days} din ho gaye.\n\nReminder draft (${c.lang}):\n“${C.reminderDraft(c)}”\n\nBhejun? Nothing is sent without your approval.`,"agent","Approval needed");
+  msg(t().collections(c),"agent",t().approvalNeeded);
   const d=document.createElement("div");d.className="card-in";
-  d.innerHTML=`<button class="approve">Approve and send</button> <button class="reject">Not now</button>`;
+  d.innerHTML=`<button class="approve">${t().approve}</button> <button class="reject">${t().notNow}</button>`;
   $("chat").appendChild(d);$("chat").scrollTop=1e6;
   d.querySelector(".approve").onclick=()=>{d.remove();
-    msg(`Reminder bhej diya ${c.name} ko (${c.lang}).\nAudit log me entry ho gayi.`,"agent","Sent with approval");
-    audit(`Owner APPROVED reminder to ${c.name} (${money(c.bal)}, ${c.lang}) — sent`)};
+    msg(t().sentReply(c),"agent",t().sentLabel);audit(t().auditApproved(c))};
   d.querySelector(".reject").onclick=()=>{d.remove();
-    msg("Theek hai, nahi bheja. Kal phir poochhunga.","agent","Not sent");
-    audit(`Owner DECLINED reminder to ${c.name} — nothing sent`)};
+    msg(t().notSentReply,"agent",t().notSentLabel);audit(t().auditDeclined(c))};
 }
 function demoClosing(){
   const out=state.customers.reduce((a,c)=>a+c.bal,0);
   const oldest=[...state.customers].sort((a,b)=>b.days-a.days)[0];
-  msg(`Aaj ka hisaab, ${C.owner} (${C.shop}):\n– Sales: ${money(state.sales)}\n– Cash collected: ${money(state.collected)}\n– Total udhaar baki: ${money(out)}\n– Sabse purana: ${oldest.name} (${oldest.days} din)\n– Reorder: ${state.stock[1].item} (${state.stock[1].days} din me khatm)`+(country==="uae"?"\n– VAT file: aaj ke bills VAT-ready save ho gaye":"")+"\nKal subah collections list bhej dunga. Shubh raatri.","agent","Daily closing report");
-  audit("Daily closing report generated");
+  msg(t().closing(C,out,oldest),"agent",t().closingLabel);
+  audit(t().auditClosing);
 }
 function handle(text){
-  msg(text,"me");const t=text.toLowerCase();
-  const m=t.match(/([a-z]+)\s+(?:ko|lai)?\s*(\d+)/)||t.match(/(\d+).*?([a-z]+)/);
-  if(/hisaab|closing|report/.test(t))return setTimeout(demoClosing,500);
-  if(/reminder|yaad/.test(t))return setTimeout(demoReminder,500);
-  if(m&&/udhaar|credit|likh|lekhi|diya|diyeko/.test(t)){
+  msg(text,"me");const s=text.toLowerCase();
+  if(/hisaab|closing|report|हिसाब|रिपोर्ट|حساب|تقرير/.test(s))return setTimeout(demoClosing,500);
+  if(/reminder|yaad|रिमाइंडर|रिमाइन्डर|تذكير/.test(s))return setTimeout(demoReminder,500);
+  const m=s.match(/([a-z]+)\s+(?:ko|lai)?\s*(\d+)/)||s.match(/(\d+).*?([a-z]+)/);
+  if(m&&/udhaar|credit|likh|lekhi|diya|diyeko|उधार|लिख|उधारो|लेखि|دين/.test(s)){
     const name=m[1].match(/\d/)?m[2]:m[1],amt=+(m[1].match(/\d/)?m[1]:m[2]);
     return setTimeout(()=>{const c=addCredit(name[0].toUpperCase()+name.slice(1),amt);
-      msg(`Likh diya: ${c.name} +${money(amt)}. Naya balance ${money(c.bal)}.`,"agent","Ledger updated")},500);
+      msg(t().entryReply(c),"agent",t().ledgerUpdated)},500);
   }
-  setTimeout(()=>msg("Samajh gaya. Aap aise bol sakte hain:\n– “"+C.placeholder.replace("Try: ","")+"”\n– “Reminder bhejo”\n– “Aaj ka hisaab bhejo”\nYa upar guided demo tap kijiye."),500);
+  // Devanagari/Arabic credit command: name from sample shop + number in text
+  const num=s.match(/\d+/);
+  if(num&&/उधार|उधारो|दिन|دين/.test(s)){
+    return setTimeout(()=>{const c=addCredit(C.creditName,+num[0]);
+      msg(t().entryReply(c),"agent",t().ledgerUpdated)},500);
+  }
+  setTimeout(()=>msg(t().help(C)),500);
 }
 $("send").onclick=()=>{const v=$("inp").value.trim();if(v){$("inp").value="";handle(v)}};
 $("inp").onkeydown=e=>{if(e.key=="Enter")$("send").click()};
 $("mic").onclick=()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){msg("Voice input is browser me available nahi hai — guided demo ka pehla step voice-note flow dikhata hai.");return}
+  if(!SR){msg(t().voiceUnavailable);return}
   const r=new SR();
   r.lang=lang=="hi"?"hi-IN":lang=="ne"?"ne-NP":lang=="ar"?"ar-AE":"en-IN";
   r.onresult=e=>handle(e.results[0][0].transcript);
   r.start();
-  msg("Sun raha hu. Boliye: “"+C.placeholder.replace("Try: ","")+"”","agent","Listening");
+  msg(t().listeningReply(C),"agent",t().listening);
 };
-// English is the default UI language for judges; Arabic is an optional toggle
-// and appears by default only as the UAE reminder-draft example text.
+// English default for judges; UAE country default. Language toggle fully
+// re-renders UI and chat in the chosen language.
 document.documentElement.lang="en";
 document.documentElement.dir="ltr";
 document.body.dir="ltr";
